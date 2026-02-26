@@ -6,8 +6,70 @@
 
 | Skill 名称 | 简介 |
 |------------|------|
+| **find-skills** | 从开放 Skill 生态中搜索、发现和安装 Agent Skill |
 | **odps-writer** | 基于阿里云 MaxCompute（ODPS）语法编写高质量 SQL |
 | **skill-creator** | 创建新 Skill、迭代改进现有 Skill、运行评估和基准测试 |
+
+---
+
+## find-skills
+
+### 描述
+
+帮助用户从开放的 Agent Skill 生态系统中发现和安装 Skill。当用户询问"怎么做 X"、"有没有做 X 的 Skill"、或希望扩展 AI 助手能力时，该 Skill 会自动触发，通过 Skills CLI（`npx skills`）搜索并推荐合适的 Skill。
+
+### 核心能力
+
+- 根据用户需求智能搜索开放 Skill 生态（[skills.sh](https://skills.sh/)）
+- 展示搜索结果并提供安装命令
+- 支持一键全局安装 Skill
+- 未找到匹配 Skill 时，引导用户自行创建
+
+### 常用命令
+
+| 命令 | 说明 |
+|------|------|
+| `npx skills find [query]` | 按关键词搜索 Skill |
+| `npx skills add <package>` | 安装 Skill |
+| `npx skills check` | 检查 Skill 更新 |
+| `npx skills update` | 更新所有已安装 Skill |
+| `npx skills init <name>` | 初始化一个新 Skill 项目 |
+
+### 用法示例
+
+**示例 1：搜索特定领域的 Skill**
+
+> 有没有帮我做 React 性能优化的 Skill？
+
+AI 会执行 `npx skills find react performance`，返回匹配的 Skill 列表并提供安装命令：
+
+```
+找到一个相关的 Skill！"vercel-react-best-practices" 提供了来自 Vercel 工程团队的
+React 和 Next.js 性能优化指南。
+
+安装命令：
+npx skills add vercel-labs/agent-skills@vercel-react-best-practices
+
+了解更多：https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices
+```
+
+**示例 2：寻找工作流 Skill**
+
+> 我想找一个能帮我自动化 PR review 的工具
+
+AI 会搜索 `npx skills find pr review`，展示可用的代码审查相关 Skill 并帮你安装。
+
+**示例 3：未找到匹配时**
+
+> 有没有做 XYZ 的 Skill？
+
+```
+搜索了 "xyz" 相关的 Skill，暂时没有找到匹配项。
+我可以直接帮你完成这个任务！
+
+如果这是你经常做的事情，可以考虑自己创建一个 Skill：
+npx skills init my-xyz-skill
+```
 
 ---
 
